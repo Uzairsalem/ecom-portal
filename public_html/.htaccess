@@ -1,0 +1,29 @@
+# ECOM PORTAL – OpenLiteSpeed / Apache rules
+# (OpenLiteSpeed reads rewrite rules from .htaccess; restart/graceful-reload OLS after changing this file.)
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Block the optional in-webroot app folder, dotfiles, config, storage and backups.
+RewriteRule ^_app(/|$) - [F,L]
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+RewriteRule (^|/)(config|config\.sample|app-path)\.php$ - [F,L]
+RewriteRule \.(sqlite|sql|log|bak|zip|env|ini|lock)$ - [F,L]
+
+# Force HTTPS (uncomment once SSL is issued in CyberPanel)
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Front controller: everything that is not a real file goes to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|svg|png|webmanifest)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

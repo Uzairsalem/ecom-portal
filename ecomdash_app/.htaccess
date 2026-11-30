@@ -1,0 +1,5 @@
+# Private storage – must never be web accessible.
+RewriteEngine On
+RewriteRule ^ - [F,L]
+Require all denied
+Deny from all

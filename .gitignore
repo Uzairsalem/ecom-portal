@@ -1,0 +1,9 @@
+ecomdash_app/config.php
+ecomdash_app/storage/**
+!ecomdash_app/storage/.htaccess
+!ecomdash_app/storage/*/
+!ecomdash_app/storage/*/.gitkeep
+*.sqlite
+*.sql
+*.log
+.env*
